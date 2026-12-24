@@ -24,7 +24,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
+    scale    = 1.8,
 })
 
 
@@ -391,7 +391,7 @@ end
 
 -- Automatically route apps to their dedicated workspace on launch
 hl.window_rule({
-    match = { class = "^(firefox|chromium|brave-browser)$" },
+    match = { class = "^(firefox|chromium|Brave-browser)$" },
     workspace = "2",
 })
 

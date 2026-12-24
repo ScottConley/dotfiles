@@ -20,3 +20,4 @@ alias v='nvim'
 # Start Starship prompt
 eval "$(starship init zsh)"
 
+alias dotpush='git -C ~/dotfiles add . && git -C ~/dotfiles commit -m "Update dotfiles" && git -C ~/dotfiles push'
