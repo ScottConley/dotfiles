@@ -189,6 +189,7 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 hl.config({
     dwindle = {
         preserve_split = true, -- You probably want this
+        force_split = 2,
     },
 })
 
@@ -286,10 +287,10 @@ hl.bind(mainMod .. " + T", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + Space", function() hl.exec_cmd("wofi --show drun") end)
 
 -- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + H",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + K",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + J",  hl.dsp.focus({ direction = "down" }))
+hl.bind("Alt + H", hl.dsp.focus({ direction = "left" }))
+hl.bind("Alt + L", hl.dsp.focus({ direction = "right" }))
+hl.bind("Alt + K", hl.dsp.focus({ direction = "up" }))
+hl.bind("Alt + J", hl.dsp.focus({ direction = "down" }))
 
 -- hyprlock
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
@@ -391,7 +392,7 @@ end
 
 -- Automatically route apps to their dedicated workspace on launch
 hl.window_rule({
-    match = { class = "^(firefox|chromium|Brave-browser)$" },
+    match = { class = "^(chromium|Brave-browser|brave-browser)$" },
     workspace = "2",
 })
 
@@ -401,7 +402,7 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    match = { class = "^(discord|Signal|Slack)$" },
+    match = { class = "^(discord|vesktop|Signal|Slack)$" },
     workspace = "5" ,
 })
 

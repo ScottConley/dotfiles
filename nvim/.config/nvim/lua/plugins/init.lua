@@ -6,7 +6,7 @@ return {
         name = 'catppuccin',
         priority = 1000,
         config = function()
-            require('catppuccin').setup({
+            require('catppuccin').setup {
                 flavor = 'mocha',
                 transparent_background = true,
                 integration = {
@@ -15,8 +15,8 @@ return {
                     mason = true,
                     gitsigns = true,
                 },
-            })
-            vim.cmd.colorscheme('catppuccin')
+            }
+            vim.cmd.colorscheme 'catppuccin'
         end,
     },
 
@@ -40,7 +40,7 @@ return {
             },
             filesystem = {
                 follow_current_file = {
-                    enabled = true
+                    enabled = true,
                 },
                 use_libuv_file_watcher = true,
                 filtered_items = {
@@ -56,10 +56,10 @@ return {
             event_handlers = {
                 {
                     event = 'file_opened',
-                    handler = function ()
-                        require('neo-tree.command').execute({
-                            action = 'close'
-                        })
+                    handler = function()
+                        require('neo-tree.command').execute {
+                            action = 'close',
+                        }
                     end,
                 },
             },
@@ -124,7 +124,7 @@ return {
         dependencies = {
             {
                 'mason-org/mason.nvim',
-                opts = {}
+                opts = {},
             },
             'mason-org/mason-lspconfig.nvim',
             'WhoIsSethDaniel/mason-tool-installer.nvim',
@@ -139,9 +139,9 @@ return {
             }
 
             local ensure_installed = vim.tbl_keys(servers)
-            require('mason-tool-installer').setup({ ensure_installed = ensure_installed })
+            require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
-            require('mason-lspconfig').setup({
+            require('mason-lspconfig').setup {
                 handlers = {
                     function(server_name)
                         local server = servers[server_name] or {}
@@ -149,7 +149,7 @@ return {
                         require('lspconfig')[server_name].setup(server)
                     end,
                 },
-            })
+            }
         end,
     },
 
@@ -164,8 +164,8 @@ return {
                 'lsp',
                 'path',
                 'snippets',
-                'buffer'
-            }},
+                'buffer',
+            } },
         },
     },
 
@@ -175,13 +175,80 @@ return {
         opts = {
             current_line_blame = true,
             signs = {
-                add          = { text = '▎' },
-                change       = { text = '▎' },
-                delete       = { text = '' },
-                topdelete    = { text = '' },
+                add = { text = '▎' },
+                change = { text = '▎' },
+                delete = { text = '' },
+                topdelete = { text = '' },
                 changedelete = { text = '▎' },
-                untracked    = { text = '┆' },
+                untracked = { text = '┆' },
             },
         },
+    },
+
+    -- Popup to help with keybinds
+    {
+        'folke/which-key.nvim',
+        event = 'VimEnter',
+        opts = {
+            delay = 0, -- Popup appears immediately when you press <leader>
+            icons = {
+                mappings = true,
+            },
+            spec = {
+                { '<leader>s', group = '[S]earch / [S]plit' },
+                { '<leader>b', group = '[B]uffer' },
+                { '<leader>c', group = '[C]ode' },
+                { '<leader>d', group = '[D]ocument' },
+                { '<leader>r', group = '[R]un / [R]ename' },
+                { '<leader>w', group = '[W]orkspace / Save' },
+                { '<leader>t', group = '[T]oggle' },
+                { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
+            },
+        },
+    },
+
+    -- Auto file formatting
+    {
+        'stevearc/conform.nvim',
+        event = { 'BufWritePre' },
+        cmd = { 'ConformInfo' },
+        keys = {
+            {
+                '<leader>f',
+                function() require('conform').format { async = true, lsp_format = 'fallback' } end,
+                mode = '',
+                desc = 'Format buffer',
+            },
+        },
+        opts = {
+            formatters_by_ft = {
+                lua = { 'stylua' },
+                python = { 'ruff_format' },
+            },
+            format_on_save = {
+                timeout_ms = 500,
+                lsp_format = 'fallback',
+            },
+        },
+    },
+
+    -- Bufferline to visually see buffers as tabs
+    {
+        'akinsho/bufferline.nvim',
+        version = '*',
+        dependencies = {
+            'nvim-tree/nvim-web-devicons',
+            'catppuccin',
+        },
+        config = function()
+            require('bufferline').setup {
+                highlights = require('catppuccin.special.bufferline').get_theme(),
+                options = {
+                    diagnostics = 'nvim_lsp',
+                    separator_style = 'slant',
+                    always_show_bufferline = false, -- Hides the bar when only 1 file is open
+                },
+            }
+        end,
     },
 }
