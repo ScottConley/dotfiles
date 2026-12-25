@@ -22,4 +22,26 @@ eval "$(starship init zsh)"
 
 export SUDO_EDITOR="nvim"
 
+alias update='yay -Syu' # Full system & AUR update
+alias cleanup='sudo pacman -Rns $(pacman -Qtdq)' # Remove unused orphan dependencies
+alias pacclean='sudo paccache -r' # Clear old cached package versions
+alias pacsearch='pacman -Ss'
+alias aursearch='yay -Ss'
+
+alias v='nvim'
+alias vconf='nvim ~/.config/nvim/lua/plugins/init.lua'
+alias vkeys='nvim ~/.config/nvim/lua/keybinds.lua'
+alias hconf='nvim ~/.config/hypr/hyprland.lua'
+alias dots='cd ~/dotfiles && git status'
 alias dotpush='git -C ~/dotfiles add . && git -C ~/dotfiles commit -m "Update dotfiles" && git -C ~/dotfiles push'
+alias zshreload='source ~/.zshrc'
+
+alias py='python'
+alias venv='python -m venv && source .venv/bin/activate' # Create and activate local virtual environment
+alias act='source .venv/bin/activate' # Activate an existing virtual environment
+
+alias ls='ls --color=auto'
+alias ll='ls -lah --color=auto'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias grep='grep --color=auto'

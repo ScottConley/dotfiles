@@ -7,9 +7,9 @@ return {
         priority = 1000,
         config = function()
             require('catppuccin').setup {
-                flavor = 'mocha',
+                flavour = 'mocha',
                 transparent_background = true,
-                integration = {
+                integrations = {
                     rainbow_delimiters = true,
                     treesitter = true,
                     mason = true,
@@ -159,7 +159,12 @@ return {
         branch = 'v1',
         opts = {
             fuzzy = { implementation = 'lua' },
-            keymap = { preset = 'default' },
+            signature = { enabled = true },
+            keymap = {
+                preset = 'super-tab',
+                ['<C-j>'] = { 'select_next', 'fallback' },
+                ['<C-k>'] = { 'select_prev', 'fallback' },
+            },
             sources = { default = {
                 'lsp',
                 'path',
