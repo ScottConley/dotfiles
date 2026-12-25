@@ -20,7 +20,7 @@ setwall() {
     ln -sf "$img" "$HOME/wallpaper/current.png"
     killall hyprpaper 2>/dev/null
     nohup hyprpaper >/dev/null 2>&1 & disown
-    sudo cp "$img" /usr/share/sddm/themes/catppuccin-mocha-lavender/backgrounds/current.png
+    # sudo cp "$img" /usr/share/sddm/themes/catppuccin-mocha-lavender/backgrounds/current.png
 }
 
 export SUDO_EDITOR="nvim"
