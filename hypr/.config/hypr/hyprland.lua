@@ -106,7 +106,7 @@ hl.config({
 	},
 
 	decoration = {
-		rounding = 3,
+		rounding = 9,
 		rounding_power = 2,
 
 		-- Change transparency of focused and unfocused windows
@@ -283,13 +283,13 @@ hl.bind(mainMod .. " + Space", function()
 end)
 
 -- Move focus with mainMod + arrow keys
-hl.bind("Alt + H", hl.dsp.focus({ direction = "left" }))
-hl.bind("Alt + L", hl.dsp.focus({ direction = "right" }))
-hl.bind("Alt + K", hl.dsp.focus({ direction = "up" }))
-hl.bind("Alt + J", hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
 
 -- hyprlock
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("hyprlock"))
 
 -- Screenshot region to clipboard (Super + Shift + S)
 hl.bind(mainMod .. " + Shift + S", function()
