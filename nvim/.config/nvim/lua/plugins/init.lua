@@ -121,6 +121,27 @@ return {
             { '<leader>ff', '<cmd>Telescope find_files<cr>', desc = 'Search Files' },
             { '<leader>fg', '<cmd>Telescope live_grep<cr>', desc = 'Search by Grep' },
             { '<leader><leader>', '<cmd>Telescope buffers<cr>', desc = 'Find Buffers' },
+            {
+                '<leader>/',
+                '<cmd>Telescope current_buffer_fuzzy_find<cr>',
+                desc = 'Search Current File',
+            },
+            { '<leader>fk', '<cmd>Telescope keymaps<cr>', desc = 'Search Keymaps' },
+        },
+        opts = {
+            defaults = {
+                mappings = {
+                    i = {
+                        ['<C-j>'] = 'move_selection_next',
+                        ['<C-k>'] = 'move_selection_previous',
+                    },
+                    n = {
+                        ['j'] = 'move_selection_next',
+                        ['k'] = 'move_selection_previous',
+                        ['q'] = 'close',
+                    },
+                },
+            },
         },
     },
 
@@ -267,5 +288,16 @@ return {
                 },
             }
         end,
+    },
+
+    -- Fixes "Undefined global 'vim'" and adds Neovim API autocomplete
+    {
+        'folke/lazydev.nvim',
+        ft = 'lua',
+        opts = {
+            library = {
+                { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+            },
+        },
     },
 }
