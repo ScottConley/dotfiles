@@ -290,7 +290,12 @@ hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
 
 -- hyprlock
-hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(
+	mainMod .. " + Escape",
+	hl.dsp.exec_cmd(
+		"brightnessctl -sd 'asus::kbd_backlight' set 0 && hyprlock; brightnessctl -rd 'asus::kbd_backlight'"
+	)
+)
 
 -- Screenshot region to clipboard (Super + Shift + S)
 hl.bind(mainMod .. " + Shift + S", function()
