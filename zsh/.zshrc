@@ -37,7 +37,7 @@ alias dotpush='git -C ~/dotfiles add . && git -C ~/dotfiles commit -m "Update do
 alias zshreload='source ~/.zshrc'
 
 alias py='python'
-alias venv='python -m venv && source .venv/bin/activate' # Create and activate local virtual environment
+alias venv='python -m venv .venv && source .venv/bin/activate' # Create and activate local virtual environment
 alias act='source .venv/bin/activate' # Activate an existing virtual environment
 
 alias ls='ls --color=auto'

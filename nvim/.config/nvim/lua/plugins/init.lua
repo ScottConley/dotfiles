@@ -252,6 +252,7 @@ return {
                     diagnostics = 'nvim_lsp',
                     separator_style = 'slant',
                     always_show_bufferline = false, -- Hides the bar when only 1 file is open
+                    custom_filter = function(buf_number) return vim.bo[buf_number].buftype ~= 'terminal' end,
                 },
             }
         end,

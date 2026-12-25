@@ -12,7 +12,7 @@ map('n', '<leader>w', '<cmd>w<CR>', { desc = 'Save file' })
 map('n', '<leader>q', '<cmd>q<CR>', { desc = 'Quit window' })
 
 -- Run current python file in a bottom split (<leader>r)
-map('n', '<leader>r', '<cmd>w | split | terminal python %<CR>', { desc = 'Run current python file' })
+map('n', '<leader>r', '<cmd>w | botright 12split | terminal python %<CR>', { desc = 'Run current python file' })
 
 -- Exit terminal with Esc
 map('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
