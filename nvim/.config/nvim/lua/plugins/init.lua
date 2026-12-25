@@ -9,6 +9,12 @@ return {
             require('catppuccin').setup {
                 flavour = 'mocha',
                 transparent_background = true,
+                custom_highlights = function(colors)
+                    return {
+                        -- Very subtle lavender-tinted background (easier on the eyes than solid #b4befe)
+                        ColorColumn = { bg = '#2d2c3c' },
+                    }
+                end,
                 integrations = {
                     rainbow_delimiters = true,
                     treesitter = true,
@@ -145,7 +151,8 @@ return {
                 handlers = {
                     function(server_name)
                         local server = servers[server_name] or {}
-                        server.capabilities = require('blink.cmp').get_lsp_capabilities(server.capabilities)
+                        server.capabilities =
+                            require('blink.cmp').get_lsp_capabilities(server.capabilities)
                         require('lspconfig')[server_name].setup(server)
                     end,
                 },
@@ -165,12 +172,14 @@ return {
                 ['<C-j>'] = { 'select_next', 'fallback' },
                 ['<C-k>'] = { 'select_prev', 'fallback' },
             },
-            sources = { default = {
-                'lsp',
-                'path',
-                'snippets',
-                'buffer',
-            } },
+            sources = {
+                default = {
+                    'lsp',
+                    'path',
+                    'snippets',
+                    'buffer',
+                },
+            },
         },
     },
 
@@ -252,7 +261,9 @@ return {
                     diagnostics = 'nvim_lsp',
                     separator_style = 'slant',
                     always_show_bufferline = false, -- Hides the bar when only 1 file is open
-                    custom_filter = function(buf_number) return vim.bo[buf_number].buftype ~= 'terminal' end,
+                    custom_filter = function(buf_number)
+                        return vim.bo[buf_number].buftype ~= 'terminal'
+                    end,
                 },
             }
         end,

@@ -4,13 +4,11 @@ vim.g.have_nerd_font = true
 
 vim.o.number = true
 vim.o.relativenumber = true
-vim.o.scrolloff = 999
+vim.o.scrolloff = 11
 vim.o.mouse = 'a'
 vim.o.showmode = false
 
-vim.schedule(function()
-    vim.o.clipboard = 'unnamedplus'
-end)
+vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 
 vim.o.tabstop = 4
 vim.o.shiftwidth = 4
@@ -20,7 +18,7 @@ vim.o.smartindent = true
 vim.o.wrap = true
 vim.o.linebreak = true
 vim.o.breakindent = true
-vim.o.colorcolumn = '81'
+vim.o.colorcolumn = '89'
 
 vim.o.breakindent = true
 vim.o.undofile = true
