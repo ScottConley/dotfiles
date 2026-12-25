@@ -12,13 +12,16 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-# Helpful aliases
-alias ls='ls --color=auto'
-alias grep='grep --color=auto'
-alias v='nvim'
-
 # Start Starship prompt
 eval "$(starship init zsh)"
+
+setwall() {
+    local img="$(realpath "$1")"
+    ln -sf "$img" "$HOME/wallpaper/current.png"
+    killall hyprpaper 2>/dev/null
+    nohup hyprpaper >/dev/null 2>&1 & disown
+    sudo cp "$img" /usr/share/sddm/themes/catppuccin-mocha-lavender/backgrounds/current.png
+}
 
 export SUDO_EDITOR="nvim"
 
@@ -32,9 +35,13 @@ alias v='nvim'
 alias vconf='nvim ~/.config/nvim/lua/plugins/init.lua'
 alias vkeys='nvim ~/.config/nvim/lua/keybinds.lua'
 alias hconf='nvim ~/.config/hypr/hyprland.lua'
+alias zconf='nvim ~/.zshrc'
+
+alias zshreload='source ~/.zshrc'
+alias wreload='pkill waybar; nohup waybar >/dev/null 2>&1 & disown'
+
 alias dots='cd ~/dotfiles && git status'
 alias dotpush='git -C ~/dotfiles add . && git -C ~/dotfiles commit -m "Update dotfiles" && git -C ~/dotfiles push'
-alias zshreload='source ~/.zshrc'
 
 alias py='python'
 alias venv='python -m venv .venv && source .venv/bin/activate' # Create and activate local virtual environment
