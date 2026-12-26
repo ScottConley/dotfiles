@@ -244,6 +244,7 @@ return {
                 { '<leader>r', group = '[R]un / [R]ename' },
                 { '<leader>w', group = '[W]orkspace / Save' },
                 { '<leader>t', group = '[T]oggle' },
+                { '<leader>f', group = '[F]ind' },
                 { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
             },
         },
@@ -256,7 +257,7 @@ return {
         cmd = { 'ConformInfo' },
         keys = {
             {
-                '<leader>f',
+                '<leader>cf',
                 function() require('conform').format { async = true, lsp_format = 'fallback' } end,
                 mode = '',
                 desc = 'Format buffer',
