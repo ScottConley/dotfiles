@@ -22,6 +22,7 @@ window#waybar {
 #pulseaudio,
 #network,
 #battery,
+#backlight,
 #tray {
     background-color: alpha(@surface0, 0.85);
     color: @text;
@@ -55,10 +56,72 @@ window#waybar {
     color: @text;
 }
 
-#workspaces button.active {
+/* Workspace 1: Terminal (Red) */
+#workspaces button:nth-child(1).active,
+#workspaces button:nth-child(1).active:hover {
+    background-color: @red;
+    color: @crust;
+    padding: 0px 10px;
+}
+
+/* Workspace 2: Browser (Orange / Peach) */
+#workspaces button:nth-child(2).active,
+#workspaces button:nth-child(2).active:hover {
+    background-color: @peach;
+    color: @crust;
+    padding: 0px 10px;
+}
+
+/* Workspace 3: Dev (Yellow) */
+#workspaces button:nth-child(3).active,
+#workspaces button:nth-child(3).active:hover {
+    background-color: @yellow;
+    color: @crust;
+    padding: 0px 10px;
+}
+
+/* Workspace 4: Music (Green) */
+#workspaces button:nth-child(4).active,
+#workspaces button:nth-child(4).active:hover {
+    background-color: @green;
+    color: @crust;
+    padding: 0px 10px;
+}
+
+/* Workspace 5: Communication (Mauve / Lavender) */
+#workspaces button:nth-child(5).active,
+#workspaces button:nth-child(5).active:hover {
     background-color: @mauve;
     color: @crust;
     padding: 0px 10px;
+}
+
+/* Fallback if you ever open Workspace 6+ */
+#workspaces button.active,
+#workspaces button.active:hover {
+    background-color: @mauve;
+    color: @crust;
+    padding: 0px 10px;
+}
+
+#workspaces button:nth-child(1):hover {
+    color: @red;
+}
+
+#workspaces button:nth-child(2):hover {
+    color: @peach;
+}
+
+#workspaces button:nth-child(3):hover {
+    color: @yellow;
+}
+
+#workspaces button:nth-child(4):hover {
+    color: @green;
+}
+
+#workspaces button:nth-child(5):hover {
+    color: @mauve;
 }
 
 #workspaces button.urgent {
@@ -72,11 +135,11 @@ window#waybar {
 }
 
 #pulseaudio {
-    color: @blue;
+    color: @peach;
 }
 
 #network {
-    color: @sapphire;
+    color: @yellow;
 }
 
 #battery {
@@ -89,4 +152,8 @@ window#waybar {
 
 #battery.critical {
     color: @red;
+}
+
+#backlight {
+    color: @mauve;
 }
