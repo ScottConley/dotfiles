@@ -15,6 +15,13 @@ return {
                         ColorColumn = { bg = '#2d2c3c' },
                     }
                 end,
+                styles = {
+                    comments = { 'italic' },
+                    conditionals = { 'italic' },
+                    keywords = { 'italic' },
+                    functions = { 'italic' },
+                    loops = { 'italic' },
+                },
                 integrations = {
                     rainbow_delimiters = true,
                     treesitter = true,
