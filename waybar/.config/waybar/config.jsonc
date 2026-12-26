@@ -28,13 +28,13 @@
   },
 
   "clock": {
-    "format": "  {:%a %b %d  %I:%M %p}",
+    "format": "  {:%a %b %d %I:%M %p}",
     "tooltip-format": "<tt>{calendar}</tt>"
   },
 
   "pulseaudio": {
-    "format": "{icon}  {volume}%",
-    "format-muted": "    Muted",
+    "format": "{icon} {volume}%",
+    "format-muted": "Muted",
     "format-icons": {
       "default": ["", "", ""]
     },
@@ -53,13 +53,13 @@
       "warning": 30,
       "critical": 15
     },
-    "format": "{icon}  {capacity}%",
+    "format": "{icon} {capacity}%",
     "format-charging": "  {capacity}%",
     "format-icons": ["", "", "", "", ""]
   },
 
   "backlight": {
-    "format": "{icon}  {percent}%",
+    "format": "{icon} {percent}%",
     "format-icons": ["", "", ""],
     "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
     "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
