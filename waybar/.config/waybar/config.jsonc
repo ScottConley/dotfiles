@@ -8,7 +8,7 @@
 
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["clock"], 
-  "modules-right": ["pulseaudio", "network", "battery", "backlight", "tray"],
+  "modules-right": ["pulseaudio", "backlight", "battery", "network", "tray"],
 
   "hyprland/workspaces": {
     "format": "{icon}",
@@ -30,6 +30,14 @@
   "clock": {
     "format": "  {:%a %b %d %I:%M %p}",
     "tooltip-format": "<tt>{calendar}</tt>"
+  },
+
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["", "", ""],
+    "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+    "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
+    "tooltip": false
   },
 
   "pulseaudio": {
@@ -56,14 +64,6 @@
     "format": "{icon} {capacity}%",
     "format-charging": "  {capacity}%",
     "format-icons": ["", "", "", "", ""]
-  },
-
-  "backlight": {
-    "format": "{icon} {percent}%",
-    "format-icons": ["", "", ""],
-    "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
-    "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
-    "tooltip": false
   },
 
   "tray": {

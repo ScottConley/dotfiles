@@ -20,9 +20,9 @@ window#waybar {
 #workspaces,
 #clock,
 #pulseaudio,
+#backlight,
 #network,
 #battery,
-#backlight,
 #tray {
     background-color: alpha(@surface0, 0.85);
     color: @text;
@@ -134,12 +134,16 @@ window#waybar {
     color: @lavender;
 }
 
+#backlight {
+    color: @yellow;
+}
+
 #pulseaudio {
     color: @peach;
 }
 
 #network {
-    color: @yellow;
+    color: @mauve;
 }
 
 #battery {
@@ -152,8 +156,4 @@ window#waybar {
 
 #battery.critical {
     color: @red;
-}
-
-#backlight {
-    color: @mauve;
 }
