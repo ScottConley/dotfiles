@@ -23,6 +23,19 @@ setwall() {
     # sudo cp "$img" /usr/share/sddm/themes/catppuccin-mocha-lavender/backgrounds/current.png
 }
 
+act() {
+    local dir="$PWD"
+    while [[ "$dir" != "/" ]]; do
+        if [[ -f "$dir/.venv/bin/activate" ]]; then
+            source "$dir/.venv/bin/activate"
+            return 0
+        fi
+        dir="${dir:h}"
+    done
+    echo "No .venv found in current or parent directories."
+    return 1
+}
+
 export SUDO_EDITOR="nvim"
 
 alias update='yay -Syu' # Full system & AUR update
@@ -45,7 +58,6 @@ alias dotpush='git -C ~/dotfiles add . && git -C ~/dotfiles commit -m "Update do
 
 alias py='python'
 alias venv='python -m venv .venv && source .venv/bin/activate' # Create and activate local virtual environment
-alias act='source .venv/bin/activate' # Activate an existing virtual environment
 
 alias ls='ls --color=auto'
 alias ll='ls -lah --color=auto'
