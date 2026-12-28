@@ -50,10 +50,13 @@
   },
 
   "network": {
-    "format-wifi": "  {essid}",
-    "format-ethernet": "    Wired",
-    "format-disconnected": "    Offline",
-    "tooltip-format": "{ipaddr}/{cidr}"
+    "format-wifi": " ",
+    "format-ethernet": " ",
+    "format-disconnected": " ",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "networkmanager_dmenu"
   },
 
   "battery": {
