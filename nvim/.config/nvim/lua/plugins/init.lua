@@ -102,10 +102,12 @@ return {
     -- Treesitter
     {
         'nvim-treesitter/nvim-treesitter',
+        lazy = false,
         build = ':TSUpdate',
-        opts = {
-            ensure_installed = {
+        config = function()
+            require('nvim-treesitter').install {
                 'python',
+                'comment',
                 'css',
                 'html',
                 'lua',
@@ -113,11 +115,12 @@ return {
                 'vimdoc',
                 'bash',
                 'json',
-            },
-            auto_install = true,
-            highlight = { enable = true },
-            indent = { enable = true },
-        },
+            }
+            vim.api.nvim_create_autocmd('FileType', {
+                pattern = { 'python', 'css', 'html', 'lua', 'vim', 'bash', 'json' },
+                callback = function() vim.treesitter.start() end,
+            })
+        end,
     },
 
     -- Telescope (Fuzzy Finder)
