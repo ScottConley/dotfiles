@@ -32,3 +32,8 @@ vim.o.splitbelow = true
 vim.o.inccommand = 'split'
 vim.o.cursorline = true
 vim.o.confirm = true
+
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = '*',
+    callback = function() vim.opt_local.formatoptions:append 'r' end,
+})
