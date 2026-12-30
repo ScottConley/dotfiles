@@ -37,3 +37,8 @@ vim.api.nvim_create_autocmd('FileType', {
     pattern = '*',
     callback = function() vim.opt_local.formatoptions:append 'r' end,
 })
+
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = 'lua',
+    callback = function(args) vim.treesitter.stop(args.buf) end,
+})

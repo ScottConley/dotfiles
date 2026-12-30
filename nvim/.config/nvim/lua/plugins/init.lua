@@ -13,6 +13,16 @@ return {
                     return {
                         -- Very subtle lavender-tinted background (easier on the eyes than solid #b4befe)
                         ColorColumn = { bg = '#2d2c3c' },
+                        -- Rainbow column colors for csvview.nvim
+                        CsvViewCol0 = { fg = colors.red },
+                        CsvViewCol1 = { fg = colors.peach },
+                        CsvViewCol2 = { fg = colors.yellow },
+                        CsvViewCol3 = { fg = colors.green },
+                        CsvViewCol4 = { fg = colors.teal },
+                        CsvViewCol5 = { fg = colors.sky },
+                        CsvViewCol6 = { fg = colors.blue },
+                        CsvViewCol7 = { fg = colors.mauve },
+                        CsvViewCol8 = { fg = colors.pink },
                     }
                 end,
                 styles = {
@@ -109,15 +119,15 @@ return {
                 'python',
                 'comment',
                 'css',
+                'csv',
                 'html',
-                'lua',
                 'vim',
                 'vimdoc',
                 'bash',
                 'json',
             }
             vim.api.nvim_create_autocmd('FileType', {
-                pattern = { 'python', 'css', 'html', 'lua', 'vim', 'bash', 'json' },
+                pattern = { 'python', 'css', 'csv', 'html', 'vim', 'bash', 'json' },
                 callback = function() vim.treesitter.start() end,
             })
         end,
@@ -310,5 +320,37 @@ return {
                 { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
             },
         },
+    },
+
+    -- CSV Table Viewer with Catppuccin Rainbow Columns
+    {
+        'hat0uma/csvview.nvim',
+        ft = { 'csv', 'tsv' },
+        cmd = { 'CsvViewEnable', 'CsvViewDisable', 'CsvViewToggle' },
+        keys = {
+            { '<leader>tv', '<cmd>CsvViewToggle<cr>', desc = 'Toggle CSV View' },
+        },
+        opts = {
+            parser = { comments = { '#', '//' } },
+            view = {
+                display_mode = 'border',
+                sticky_header = { enabled = true },
+            },
+            keymaps = {
+                textobject_field_inner = { 'if', mode = { 'o', 'x' } },
+                textobject_field_outer = { 'af', mode = { 'o', 'x' } },
+                jump_next_field_end = { '<Tab>', mode = { 'n', 'v' } },
+                jump_prev_field_end = { '<S-Tab>', mode = { 'n', 'v' } },
+                jump_next_row = { '<Enter>', mode = { 'n', 'v' } },
+                jump_prev_row = { '<S-Enter>', mode = { 'n', 'v' } },
+            },
+        },
+        config = function(_, opts)
+            require('csvview').setup(opts)
+            vim.api.nvim_create_autocmd('FileType', {
+                pattern = { 'csv', 'tsv' },
+                callback = function() vim.cmd 'CsvViewEnable' end,
+            })
+        end,
     },
 }

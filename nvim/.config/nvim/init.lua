@@ -35,3 +35,5 @@ require('lazy').setup {
     spec = { { import = 'plugins' } },
     checker = { enabled = false },
 }
+
+vim.opt.rtp:prepend(vim.fn.stdpath 'data' .. '/site')
